@@ -1,0 +1,30 @@
+.pj-navbar {
+    background-color: #1e2a5a;
+    --bs-navbar-active-color: #fff;
+    --bs-navbar-hover-color: #fff;
+    --bs-navbar-color: rgba(255, 255, 255, 0.85);
+}
+
+.pj-pill {
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 0.50rem;
+    padding: 0.35rem 0.9rem;
+}
+
+.pj-pill.active {
+    background-color: #5b4ee5;
+    color: #fff;
+}
+
+.pj-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #eef1f6;
+    color: #1e2a5a;
+    font-size: 0.75rem;
+    font-weight: 600;
+}

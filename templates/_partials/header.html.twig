@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg pj-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-white" href="{{ path('processos') }}">
+            <i class="bi bi-bank" aria-hidden="true"></i>
+            Portal Jurídico
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav flex-row gap-2 ms-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link pj-pill {{ app.current_route == 'processos' ? 'active' : '' }}" href="{{ path('processos') }}">
+                        Processos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link pj-pill {{ app.current_route == 'favoritos' ? 'active' : '' }}" href="{{ path('favoritos') }}">
+                        Favoritos
+                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-3 ms-lg-auto mt-3 mt-lg-0">
+                <button type="button" class="btn btn-link position-relative p-0 text-white" aria-label="Notificações">
+                    <i class="bi bi-bell" aria-hidden="true"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
+                </button>
+
+                <span class="d-inline-flex align-items-center gap-2 text-white">
+                    <span class="pj-avatar">AR</span>
+                    André Rockar
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+</nav>

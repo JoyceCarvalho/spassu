@@ -1,0 +1,22 @@
+<tr>
+    <td class="text-nowrap">
+        <button type="button" class="btn btn-link p-0 pj-numero" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+            {{ numero }}
+        </button>
+    </td>
+    <td>{{ parte_a }} <span class="text-secondary">×</span> {{ parte_b }}</td>
+    <td>{{ classe }}</td>
+    <td><span class="badge rounded-pill {{ selo }}">{{ situacao }}</span></td>
+    <td>
+        <div>{{ movimento }}</div>
+        <div class="small text-secondary">{{ quando }}</div>
+    </td>
+    <td class="text-nowrap">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+            <i class="bi bi-eye"></i> Detalhes
+        </button>
+        <button type="button" class="btn btn-sm btn-link {{ favorito ? 'text-warning' : 'text-secondary' }}" aria-label="{{ favorito ? 'Favorito' : 'Favoritar' }}">
+            <i class="bi {{ favorito ? 'bi-star-fill' : 'bi-star' }}"></i>
+        </button>
+    </td>
+</tr>

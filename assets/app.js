@@ -3,3 +3,5 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
 import './styles/app.css';
+import './styles/table.css';
+import './styles/detalhes.css';

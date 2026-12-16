@@ -1,0 +1,36 @@
+.pj-offcanvas {
+    width: 480px;
+    max-width: 100%;
+}
+.pj-numero {
+    color: #3b6ad9;
+    font-weight: 500;
+    text-decoration: none;
+}
+.pj-timeline {
+    margin: 0;
+    padding: 0;
+}
+.pj-timeline-item {
+    position: relative;
+    padding: 0 0 1.25rem 1.5rem;
+    border-left: 2px solid #e6e8ee;
+}
+.pj-timeline-item:last-child {
+    border-left-color: transparent;
+}
+.pj-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -0.4rem;
+    top: 0.25rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #c5ccd8;
+}
+.pj-timeline-item.is-latest::before {
+    background: #3b6ad9;
+    border-color: #3b6ad9;
+}

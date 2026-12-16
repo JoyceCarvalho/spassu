@@ -6,11 +6,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class HomeController extends AbstractController
+final class ProcessosController extends AbstractController
 {
-    #[Route('/', name: 'home')]
+    #[Route('/', name: 'processos')]
     public function index(): Response
     {
-        return $this->render('home/index.html.twig');
+        return $this->render('processos/index.html.twig', [
+            'controller_name' => 'ProcessosController',
+        ]);
     }
 }

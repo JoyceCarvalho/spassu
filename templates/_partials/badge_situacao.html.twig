@@ -1,0 +1,8 @@
+{% set rotulos = {
+    'andamento': 'Em andamento',
+    'aguardando': 'Aguardando ato',
+    'baixado': 'Baixado'
+} %}
+<span class="badge rounded-pill badge-situacao badge-situacao--{{ situacao }}">
+    {{ rotulos[situacao] }}
+</span>

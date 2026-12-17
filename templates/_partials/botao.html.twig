@@ -1,0 +1,26 @@
+{% set variantes = {
+    'primary': 'btn-primary',
+    'outline': 'btn-outline-primary',
+    'link': 'btn-link'
+} %}
+
+{% set classe = 'btn pj-botao ' ~ variantes[variante|default('primary')] ~ ' ' ~ classe|default('') %}
+
+{% if href is defined %}
+    <a href="{{ href }}" class="{{ classe }}">
+{% else %}
+    <button type="{{ tipo|default('button') }}" class="{{ classe }}"
+        {% if painel is defined %}data-bs-toggle="offcanvas" data-bs-target="#{{ painel }}" aria-controls="{{ painel }}"{% endif %}
+        {% if desabilitado|default(false) %}disabled{% endif %}>
+{% endif %}
+    {% if icone is defined %}
+        <i class="bi bi-{{ icone }}" aria-hidden="true"></i>
+    {% endif %}
+    {% if rotulo is defined %}
+        {{ rotulo }}
+    {% endif %}
+{% if href is defined %}
+    </a>
+{% else %}
+    </button>
+{% endif %}

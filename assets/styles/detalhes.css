@@ -2,23 +2,30 @@
     width: 480px;
     max-width: 100%;
 }
+/* Número do processo */
 .pj-numero {
-    color: #3b6ad9;
+    color: var(--pj-primary);
     font-weight: 500;
     text-decoration: none;
+    font-variant-numeric: tabular-nums
 }
+
+/* Timeline */
 .pj-timeline {
     margin: 0;
     padding: 0;
 }
+
 .pj-timeline-item {
     position: relative;
     padding: 0 0 1.25rem 1.5rem;
-    border-left: 2px solid #e6e8ee;
+    border-left: 2px solid var(--pj-border);
 }
+
 .pj-timeline-item:last-child {
     border-left-color: transparent;
 }
+
 .pj-timeline-item::before {
     content: "";
     position: absolute;
@@ -28,9 +35,10 @@
     height: 0.7rem;
     border-radius: 50%;
     background: #fff;
-    border: 2px solid #c5ccd8;
+    border: 2px solid --pj-input-border;
 }
+
 .pj-timeline-item.is-latest::before {
-    background: #3b6ad9;
-    border-color: #3b6ad9;
+    background: var(--pj-primary);
+    border-color: var(--pj-primary);
 }

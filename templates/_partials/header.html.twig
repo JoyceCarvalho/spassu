@@ -11,26 +11,29 @@
         <div class="d-none d-lg-flex flex-grow-1 align-items-center">
             <ul class="navbar-nav flex-row gap-2 ms-lg-3">
                 <li class="nav-item">
-                    <a class="nav-link pj-pill {{ app.current_route == 'processos' ? 'active' : '' }}" href="{{ path('processos') }}">
-                        Processos
+                    <a class="nav-link pj-pill {{ app.current_route == 'processos' ? 'active' : '' }}"
+                        href="{{ path('processos') }}"
+                        {% if app.current_route == 'processos' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-folder2" aria-hidden="true"></i> Processos
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link pj-pill {{ app.current_route == 'favoritos' ? 'active' : '' }}" href="{{ path('favoritos') }}">
-                        Favoritos
+                    <a class="nav-link pj-pill {{ app.current_route == 'favoritos' ? 'active' : '' }}"
+                        href="{{ path('favoritos') }}"
+                        {% if app.current_route == 'favoritos' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-star" aria-hidden="true"></i> Favoritos
                     </a>
                 </li>
             </ul>
         </div>
 
         <div class="d-flex align-items-center gap-3 ms-lg-auto">
-            <button type="button" class="btn btn-link position-relative p-0 text-white" aria-label="Notificações">
-                <i class="bi bi-bell" aria-hidden="true"></i>
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
-            </button>
+            <span class="text-white" aria-hidden="true">
+                <i class="bi bi-bell"></i>
+            </span>
 
             <span class="d-inline-flex align-items-center gap-2 text-white">
-                <img src="{{ asset('images/avatar.svg') }}" alt="André Rockar" class="pj-avatar">
+                <img src="{{ asset('images/avatar.svg') }}" alt="AR" class="pj-avatar">
                 <span class="d-none d-lg-inline">André Rockar</span>
                 <i class="bi bi-chevron-down d-none d-lg-inline" aria-hidden="true"></i>
             </span>
@@ -47,12 +50,16 @@
     <div class="offcanvas-body">
         <ul class="nav flex-column gap-2">
             <li>
-                <a class="nav-link pj-menu-link {{ app.current_route == 'processos' ? 'active' : '' }}" href="{{ path('processos') }}">
-                    <i class="bi bi-folder2"></i> Processos
+                <a class="nav-link pj-menu-link {{ app.current_route == 'processos' ? 'active' : '' }}"
+                    href="{{ path('processos') }}"
+                    {% if app.current_route == 'processos' %}aria-current="page"{% endif %}>
+                    <i class="bi bi-folder2" aria-hidden="true"></i> Processos
                 </a>
             </li>
             <li>
-                <a class="nav-link pj-menu-link {{ app.current_route == 'favoritos' ? 'active' : '' }}" href="{{ path('favoritos') }}">
+                <a class="nav-link pj-menu-link {{ app.current_route == 'favoritos' ? 'active' : '' }}" 
+                    href="{{ path('favoritos') }}"
+                    {% if app.current_route == 'favoritos' %}aria-current="page"{% endif %}>
                     <i class="bi bi-star"></i> Favoritos
                 </a>
             </li>

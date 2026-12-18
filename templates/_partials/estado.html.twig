@@ -1,0 +1,40 @@
+{% if tipo == 'carregando' %}
+    <div class="pj-estado" role="status">
+        <div class="spinner-border pj-estado-spinner" aria-hidden="true"></div>
+        <h2 class="h6 mt-3 mb-1">Buscando processos...</h2>
+        <p class="small text-secondary mb-0">Os resultados aparecem aqui em instantes.</p>
+    </div>
+{% elseif tipo == 'vazio' %}
+    <div class="pj-estado">
+        <span class="pj-estado-icone"><i class="bi bi-folder2" aria-hidden="true"></i></span>
+        <h2 class="h6 mt-3 mb-1">Nenhum processo encontrado</h2>
+        <p class="small text-secondary mb-3">Revise o número, o nome da parte ou a situação e tente novamente.</p>
+        {% include '_partials/botao.html.twig' with {
+            rotulo: 'Limpar filtros',
+            variante: 'secundario',
+            href: path('processos')
+        } %}
+    </div>
+{% elseif tipo == 'erro' %}
+    <div class="pj-estado pj-estado-erro" role="alert">
+        <span class="pj-estado-icone pj-estado-icone-erro"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+        <h2 class="h6 mt-3 mb-1">Não foi possível consultar os processos</h2>
+        <p class="small mb-3">Verifique sua conexão e tente novamente.</p>
+        <button type="button" class="btn pj-botao btn-outline-secondary" id="tentar-novamente">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            Tentar novamente
+        </button>
+    </div>
+{% elseif tipo == 'favoritos' %}
+    <div class="pj-estado">
+        <span class="pj-estado-icone pj-estado-icone-favorito"><i class="bi bi-star" aria-hidden="true"></i></span>
+        <h2 class="h6 mt-3 mb-1">Você ainda não tem favoritos</h2>
+        <p class="small text-secondary mb-3">Use a estrela nos resultados da consulta para acompanhar um processo por aqui.</p>
+        {% include '_partials/botao.html.twig' with {
+            rotulo: 'Ir para a consulta',
+            icone: 'search',
+            variante: 'primary',
+            href: path('processos')
+        } %}
+    </div>
+{% endif %}

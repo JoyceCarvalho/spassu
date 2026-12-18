@@ -1,10 +1,11 @@
 .pj-table {
-    --bs-table-border-color: #eef0f4;
+    --bs-table-border-color: var(--pj-border);
+    --bs-table-bg: var(--pj-surface);
+    --bs-table-hover-bg: var(--pj-subtle)
 }
 .pj-table thead th {
-    background-color: #f7f8fb;
-    color: #8b93a7;
-    font-size: 0.8rem;
+    background-color: var(--pj-subtle);
+    color: var(--pj-muted);
     font-weight: 500;
     border-bottom: 0;
     padding-top: 0.85rem;
@@ -13,26 +14,8 @@
 .pj-table td {
     padding-top: 0.95rem;
     padding-bottom: 0.95rem;
-    font-size: 0.92rem;
 }
 .pj-table td.text-primary {
-    color: #3b6ad9;
+    color: var(--pj-primary);
     font-weight: 500;
-}
-.pj-badge-andamento,
-.pj-badge-aguardando,
-.pj-badge-baixado {
-    font-weight: 500;
-    padding: 0.4em 0.7em;
-}
-.pj-badge-andamento::before,
-.pj-badge-aguardando::before,
-.pj-badge-baixado::before {
-    content: "";
-    display: inline-block;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-right: 0.35rem;
-    border-radius: 50%;
-    background-color: currentColor;
 }

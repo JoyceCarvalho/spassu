@@ -2,35 +2,45 @@
     width: 480px;
     max-width: 100%;
 }
+
+@media (max-width: 767.98px) {
+    .pj-offcanvas {
+        width: 100vw;
+        max-width: 100vw;
+    }
+}
+
+/* Número do processo */
 .pj-numero {
-    color: #3b6ad9;
+    color: var(--pj-primary);
     font-weight: 500;
     text-decoration: none;
+    font-variant-numeric: tabular-nums
 }
-.pj-timeline {
-    margin: 0;
-    padding: 0;
-}
+
+/* Timeline */
 .pj-timeline-item {
     position: relative;
     padding: 0 0 1.25rem 1.5rem;
-    border-left: 2px solid #e6e8ee;
 }
-.pj-timeline-item:last-child {
-    border-left-color: transparent;
+
+.pj-timeline-item:not(:last-child) {
+    border-left: 2px solid var(--pj-border);
 }
+
 .pj-timeline-item::before {
     content: "";
     position: absolute;
-    left: -0.4rem;
+    left: calc(-0.35rem - 1px);
     top: 0.25rem;
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
     background: #fff;
-    border: 2px solid #c5ccd8;
+    border: 2px solid var(--pj-input-border);
 }
+
 .pj-timeline-item.is-latest::before {
-    background: #3b6ad9;
-    border-color: #3b6ad9;
+    background: var(--pj-accent);
+    border-color: var(--pj-accent);
 }

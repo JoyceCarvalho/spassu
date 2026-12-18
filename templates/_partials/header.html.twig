@@ -1,40 +1,68 @@
-<nav class="navbar navbar-expand-lg pj-navbar">
+<nav class="navbar navbar-expand-lg pj-navbar navbar-dark">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 text-white" href="{{ path('processos') }}">
-            <i class="bi bi-bank" aria-hidden="true"></i>
-            Portal Jurídico
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile" aria-controls="menuMobile" aria-expanded="false" aria-label="Abrir menu">
             <span class="navbar-toggler-icon"></span>
         </button>
-
-        <div class="collapse navbar-collapse" id="menuPrincipal">
+        
+        <a class="navbar-brand d-flex align-items-center" href="{{ path('processos') }}">
+            <img src="{{ asset('images/logo-dark.svg') }}" alt="Portal Jurídico" height="32">
+        </a>
+        
+        <div class="d-none d-lg-flex flex-grow-1 align-items-center">
             <ul class="navbar-nav flex-row gap-2 ms-lg-3">
                 <li class="nav-item">
-                    <a class="nav-link pj-pill {{ app.current_route == 'processos' ? 'active' : '' }}" href="{{ path('processos') }}">
-                        Processos
+                    <a class="nav-link pj-pill {{ app.current_route == 'processos' ? 'active' : '' }}"
+                        href="{{ path('processos') }}"
+                        {% if app.current_route == 'processos' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-folder2" aria-hidden="true"></i> Processos
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link pj-pill {{ app.current_route == 'favoritos' ? 'active' : '' }}" href="{{ path('favoritos') }}">
-                        Favoritos
+                    <a class="nav-link pj-pill {{ app.current_route == 'favoritos' ? 'active' : '' }}"
+                        href="{{ path('favoritos') }}"
+                        {% if app.current_route == 'favoritos' %}aria-current="page"{% endif %}>
+                        <i class="bi bi-star" aria-hidden="true"></i> Favoritos
                     </a>
                 </li>
             </ul>
+        </div>
 
-            <div class="d-flex align-items-center gap-3 ms-lg-auto mt-3 mt-lg-0">
-                <button type="button" class="btn btn-link position-relative p-0 text-white" aria-label="Notificações">
-                    <i class="bi bi-bell" aria-hidden="true"></i>
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
-                </button>
+        <div class="d-flex align-items-center gap-3 ms-lg-auto">
+            <span class="text-white" aria-hidden="true">
+                <i class="bi bi-bell"></i>
+            </span>
 
-                <span class="d-inline-flex align-items-center gap-2 text-white">
-                    <span class="pj-avatar">AR</span>
-                    André Rockar
-                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                </span>
-            </div>
+            <span class="d-inline-flex align-items-center gap-2 text-white">
+                <img src="{{ asset('images/avatar.svg') }}" alt="AR" class="pj-avatar">
+                <span class="d-none d-lg-inline">André Rockar</span>
+                <i class="bi bi-chevron-down d-none d-lg-inline" aria-hidden="true"></i>
+            </span>
         </div>
     </div>
 </nav>
+<div class="offcanvas offcanvas-start pj-menu" tabindex="-1" id="menuMobile" aria-labelledby="menuMobileLabel">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title" id="menuMobileLabel">
+            <img src="{{ asset('images/logo-light.svg') }}" alt="Portal Jurídico" height="32">
+        </h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="nav flex-column gap-2">
+            <li>
+                <a class="nav-link pj-menu-link {{ app.current_route == 'processos' ? 'active' : '' }}"
+                    href="{{ path('processos') }}"
+                    {% if app.current_route == 'processos' %}aria-current="page"{% endif %}>
+                    <i class="bi bi-folder2" aria-hidden="true"></i> Processos
+                </a>
+            </li>
+            <li>
+                <a class="nav-link pj-menu-link {{ app.current_route == 'favoritos' ? 'active' : '' }}" 
+                    href="{{ path('favoritos') }}"
+                    {% if app.current_route == 'favoritos' %}aria-current="page"{% endif %}>
+                    <i class="bi bi-star"></i> Favoritos
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

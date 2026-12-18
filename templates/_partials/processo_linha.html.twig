@@ -1,22 +1,28 @@
 <tr>
     <td class="text-nowrap">
-        <button type="button" class="btn btn-link p-0 pj-numero" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+        <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
             {{ numero }}
-        </button>
+        </a>
     </td>
-    <td>{{ parte_a }} <span class="text-secondary">×</span> {{ parte_b }}</td>
-    <td>{{ classe }}</td>
-    <td><span class="badge rounded-pill {{ selo }}">{{ situacao }}</span></td>
-    <td>
+    <td>{{ parte_a }} <span class="text-secondary">x</span> {{ parte_b }}</td>
+    <td class="d-none d-lg-table-cell">{{ classe }}</td>
+    <td>{% include '_partials/badge_situacao.html.twig' with { situacao: situacao } %}</td>
+    <td class="d-none d-lg-table-cell">
         <div>{{ movimento }}</div>
         <div class="small text-secondary">{{ quando }}</div>
     </td>
     <td class="text-nowrap">
-        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
-            <i class="bi bi-eye"></i> Detalhes
-        </button>
-        <button type="button" class="btn btn-sm btn-link {{ favorito ? 'text-warning' : 'text-secondary' }}" aria-label="{{ favorito ? 'Favorito' : 'Favoritar' }}">
-            <i class="bi {{ favorito ? 'bi-star-fill' : 'bi-star' }}"></i>
-        </button>
+        {% include '_partials/botao.html.twig' with {
+            rotulo: 'Detalhes',
+            icone: 'eye',
+            variante: 'outline',
+            painel: 'detalhesProcesso',
+            classe: 'btn btn-sm btn-outline-primary'
+        } %}
+        {% include '_partials/botao.html.twig' with {
+            icone: favorito ? 'star-fill' : 'star',
+            variante: 'link',
+            classe: 'btn-sm ' ~ (favorito ? 'pj-favorito' : 'text-secondary')
+        } %}
     </td>
 </tr>

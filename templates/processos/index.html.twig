@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello Processos{% endblock %}
+{% block title %}Processos{% endblock %}
 
 {% block body %}
 
@@ -17,43 +17,46 @@
                 </button>
                 <div class="collapse d-lg-block" id="filtros">
                     <div class="card-body">
-                        <div class="row g-3 align-items-end">
-                            <div class="col-12 col-lg-3">
-                                <label class="form-label small text-secondary" for="numero">Número do processo</label>
-                                <div class="pj-campo">
-                                    <i class="bi bi-search pj-campo-icone" aria-hidden="true"></i>
-                                    <input id="numero" type="text" class="form-control" placeholder="Ex.: 0001234-56.2024.8.19.0001">
+                        <form method="get" action="{{ path('processos') }}">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-12 col-lg-3">
+                                    <label class="form-label small text-secondary" for="numero">Número do processo</label>
+                                    <div class="pj-campo">
+                                        <i class="bi bi-search pj-campo-icone" aria-hidden="true"></i>
+                                        <input id="numero" name="numero" type="text" class="form-control" value="{{ filtros.numero }}" placeholder="Ex.: 0001234-56.2024.8.19.0001">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-3">
+                                    <label class="form-label small text-secondary" for="parte">Parte</label>
+                                    <div class="pj-campo">
+                                        <i class="bi bi-person pj-campo-icone" aria-hidden="true"></i>
+                                        <input id="parte" type="text" class="form-control" name="parte" value="{{ filtros.parte }}" placeholder="Nome da parte">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-3">
+                                    <label class="form-label small text-secondary" for="situacao">Situação</label>
+                                    <select id="situacao" name="situacao" class="form-select">
+                                        <option value="Todas" {{ filtros.situacao == 'Todas' ? 'selected' : '' }}>Todas</option>
+                                        <option value="Em andamento" {{ filtros.situacao == 'Em andamento' ? 'selected' : '' }}>Em andamento</option>
+                                        <option value="Aguardando ato" {{ filtros.situacao == 'Aguardando ato' ? 'selected' : '' }}>Aguardando ato</option>
+                                        <option value="Baixado" {{ filtros.situacao == 'Baixado' ? 'selected' : '' }}>Baixado</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-lg-3 d-flex align-items-center gap-2">
+                                    {% include '_partials/botao.html.twig' with {
+                                        rotulo: 'Buscar',
+                                        icone: 'search',
+                                        tipo: 'submit',
+                                        variante: 'primary'
+                                    } %}
+                                    {% include '_partials/botao.html.twig' with {
+                                        rotulo: 'Limpar filtros',
+                                        variante: 'link',
+                                        href: path('processos')
+                                    } %}
                                 </div>
                             </div>
-                            <div class="col-12 col-lg-3">
-                                <label class="form-label small text-secondary" for="parte">Parte</label>
-                                <div class="pj-campo">
-                                    <i class="bi bi-person pj-campo-icone" aria-hidden="true"></i>
-                                    <input id="parte" type="text" class="form-control" placeholder="Nome da parte">
-                                </div>
-                            </div>
-                            <div class="col-12 col-lg-3">
-                                <label class="form-label small text-secondary" for="situacao">Situação</label>
-                                <select id="situacao" class="form-select">
-                                    <option>Todas</option>
-                                    <option>Em andamento</option>
-                                    <option>Aguardando ato</option>
-                                    <option>Baixado</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-lg-3 d-flex align-items-center gap-2">
-                                {% include '_partials/botao.html.twig' with {
-                                    rotulo: 'Buscar',
-                                    icone: 'search',
-                                    variante: 'primary'
-                                } %}
-                                {% include '_partials/botao.html.twig' with {
-                                    rotulo: 'Limpar filtros',
-                                    variante: 'link',
-                                    href: path('processos')
-                                } %}
-                            </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -67,7 +70,7 @@
                         <div class="card-body d-flex align-items-center gap-3">
                             <span class="pj-stat pj-stat-total"><i class="bi bi-folder2"></i></span>
                             <div>
-                                <div class="pj-indicador">12</div>
+                                <div class="pj-indicador">{{ totais.encontrados }}</div>
                                 <div class="small text-secondary">Processos encontrados</div>
                             </div>
                         </div>
@@ -78,7 +81,7 @@
                         <div class="card-body d-flex align-items-center gap-3">
                             <span class="pj-stat pj-stat-andamento"><i class="bi bi-arrow-repeat"></i></span>
                             <div>
-                                <div class="pj-indicador">5</div>
+                                <div class="pj-indicador">{{ totais.andamento }}</div>
                                 <div class="small text-secondary">Em andamento</div>
                             </div>
                         </div>
@@ -89,7 +92,7 @@
                         <div class="card-body d-flex align-items-center gap-3">
                             <span class="pj-stat pj-stat-aguardando"><i class="bi bi-hourglass-split"></i></span>
                             <div>
-                                <div class="pj-indicador">4</div>
+                                <div class="pj-indicador">{{ totais.aguardando }}</div>
                                 <div class="small text-secondary">Aguardando ato</div>
                             </div>
                         </div>
@@ -100,7 +103,7 @@
                         <div class="card-body d-flex align-items-center gap-3">
                             <span class="pj-stat pj-stat-baixado"><i class="bi bi-check-circle"></i></span>
                             <div>
-                                <div class="pj-indicador">3</div>
+                                <div class="pj-indicador">{{ totais.baixado }}</div>
                                 <div class="small text-secondary">Baixados</div>
                             </div>
                         </div>
@@ -123,7 +126,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <span class="fw-semibold">Resultados</span>
-                            <span class="small text-secondary ms-2">12 processos</span>
+                            <span class="small text-secondary ms-2">{{ totais.encontrados }} processos</span>
                         </div>
                         <button type="button" class="btn btn-light border d-lg-none" aria-label="Ordenar">
                             <i class="bi bi-arrow-down-up"></i>
@@ -137,45 +140,11 @@
                     </div>
 
                     <ul class="list-unstyled d-md-none d-flex flex-column gap-3 mt-3 mb-0">
-                        <li>
-                            {% include '_partials/processo_card.html.twig' with { 
-                                numero: '0001234-56.2024.8.19.0001',
-                                parte_a: 'João da Silva',
-                                parte_b: 'Município de Vila Nova',
-                                classe: 'Ação Civil Pública',
-                                selo: 'pj-badge-andamento',
-                                situacao: 'andamento',
-                                movimento: 'Despacho',
-                                quando: '11/11/2026 14:32',
-                                favorito: true 
-                            } %} 
-                        </li>
-                        <li>
-                            {% include '_partials/processo_card.html.twig' with { 
-                                numero: '0009876-11.2023.8.19.0001',
-                                parte_a: 'Maria Santos',
-                                parte_b: 'Estado do Rio Claro',
-                                classe: 'Mandado de Segurança',
-                                selo: 'pj-badge-aguardando',
-                                situacao: 'aguardando',
-                                movimento: 'Conclusão ao juiz',
-                                quando: '16/11/2026 10:21',
-                                favorito: false
-                            } %} 
-                        </li>
-                        <li>
-                            {% include '_partials/processo_card.html.twig' with { 
-                                numero: '0044890-61.2022.8.19.0001',
-                                parte_a: 'Luciana Costa',
-                                parte_b: 'Construtora Pilar Ltda.',
-                                classe: 'Indenização por Danos Morais',
-                                selo: 'pj-badge-baixado',
-                                situacao: 'baixado',
-                                movimento: 'Trânsito em julgado',
-                                quando: '05/11/2026 17:25',
-                                favorito: false
-                            } %}
-                        </li>
+                        {% for processo in processos %}
+                            <li>
+                                {% include '_partials/processo_card.html.twig' with processo %} 
+                            </li>
+                        {% endfor %}
                     </ul>
 
                     <div class="d-none d-md-block card shadow-sm rounded-4 border-0 mt-3">
@@ -192,39 +161,9 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% include '_partials/processo_linha.html.twig' with {
-                                        numero: '0001234-56.2024.8.19.0001',
-                                        parte_a: 'João da Silva',
-                                        parte_b: 'Município de Vila Nova',
-                                        classe: 'Ação Civil Pública',
-                                        selo: 'pj-badge-andamento',
-                                        situacao: 'andamento',
-                                        movimento: 'Despacho',
-                                        quando: '11/11/2026 14:32',
-                                        favorito: true
-                                    } %}
-                                    {% include '_partials/processo_linha.html.twig' with {
-                                        numero: '0009876-11.2023.8.19.0001',
-                                        parte_a: 'Maria Santos',
-                                        parte_b: 'Estado do Rio Claro',
-                                        classe: 'Mandado de Segurança',
-                                        selo: 'pj-badge-aguardando',
-                                        situacao: 'aguardando',
-                                        movimento: 'Conclusão ao juiz',
-                                        quando: '16/11/2026 10:21',
-                                        favorito: false
-                                    } %}
-                                    {% include '_partials/processo_linha.html.twig' with {
-                                        numero: '0044890-61.2022.8.19.0001',
-                                        parte_a: 'Luciana Costa',
-                                        parte_b: 'Construtora Pilar Ltda.',
-                                        classe: 'Indenização por Danos Morais',
-                                        selo: 'pj-badge-baixado',
-                                        situacao: 'baixado',
-                                        movimento: 'Trânsito em julgado',
-                                        quando: '05/11/2026 17:25',
-                                        favorito: false
-                                    } %}
+                                    {% for processo in processos %}
+                                        {% include '_partials/processo_linha.html.twig' with processo %}
+                                    {% endfor %}
                                 </tbody>
                             </table>
                         </div>

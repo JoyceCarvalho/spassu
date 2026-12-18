@@ -22,4 +22,7 @@
         </main>
         {% include '_partials/footer.html.twig' %}
     </body>
+    <script type="application/json" id="processos-json">
+        {{ processos|json_encode|raw }}
+    </script>
 </html>

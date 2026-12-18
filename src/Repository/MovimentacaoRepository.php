@@ -16,28 +16,14 @@ class MovimentacaoRepository extends ServiceEntityRepository
         parent::__construct($registry, Movimentacao::class);
     }
 
-//    /**
-//     * @return Movimentacao[] Returns an array of Movimentacao objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('m')
-//            ->andWhere('m.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('m.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Movimentacao
-//    {
-//        return $this->createQueryBuilder('m')
-//            ->andWhere('m.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function buscarProcessoIds(array $ids): array
+    {
+        return $this->createQueryBuilder('m')
+        ->innerJoin('m.cod_tipo_mov', 'tipo')->addSelect('tipo')
+        ->andWhere('IDENTITY(m.processo_id) IN (:ids)')
+        ->setParameter('ids', $ids)
+        ->orderBy('m.data_movimentacao', 'DESC')
+        ->getQuery()
+        ->getResult();
+    }
 }

@@ -1,7 +1,7 @@
 <article class="card pj-resultado-card">
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-start gap-2">
-            <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+            <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-processo-id="{{ id }}" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
                 {{ numero }}
             </a>
             {% include '_partials/botao.html.twig' with {

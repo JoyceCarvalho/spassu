@@ -16,28 +16,14 @@ class ProcessoParteRepository extends ServiceEntityRepository
         parent::__construct($registry, ProcessoParte::class);
     }
 
-//    /**
-//     * @return ProcessoParte[] Returns an array of ProcessoParte objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('p.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?ProcessoParte
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function buscarProcessoIds(array $ids): array
+    {
+        return $this->createQueryBuilder('pp')
+            ->innerJoin('pp.parte_id', 'parte')->addSelect('parte')
+            ->innerJoin('pp.cod_polo', 'polo')->addSelect('polo')
+            ->andWhere('IDENTITY(pp.processo_id) IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
 }

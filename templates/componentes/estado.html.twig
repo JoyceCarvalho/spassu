@@ -9,10 +9,13 @@
         <span class="pj-estado-icone"><i class="bi bi-folder2" aria-hidden="true"></i></span>
         <h2 class="h6 mt-3 mb-1">Nenhum processo encontrado</h2>
         <p class="small text-secondary mb-3">Revise o número, o nome da parte ou a situação e tente novamente.</p>
-        {% include '_partials/botao.html.twig' with {
+        {% include 'componentes/botao.html.twig' with {
             rotulo: 'Limpar filtros',
-            variante: 'secundario',
-            href: path('processos')
+            variante: 'outline-secondary',
+            href: path('processos'),
+            atributos: {
+                'data-consulta-action': 'click->consulta#limpar'
+            }
         } %}
     </div>
 {% elseif tipo == 'erro' %}
@@ -20,7 +23,10 @@
         <span class="pj-estado-icone pj-estado-icone-erro"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
         <h2 class="h6 mt-3 mb-1">Não foi possível consultar os processos</h2>
         <p class="small mb-3">Verifique sua conexão e tente novamente.</p>
-        <button type="button" class="btn pj-botao btn-outline-secondary" id="tentar-novamente">
+        <button type="button"
+                class="btn pj-botao btn-outline-secondary"
+                id="tentar-novamente"
+                data-action="click->consulta#tentarNovamente">
             <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
             Tentar novamente
         </button>
@@ -30,7 +36,7 @@
         <span class="pj-estado-icone pj-estado-icone-favorito"><i class="bi bi-star" aria-hidden="true"></i></span>
         <h2 class="h6 mt-3 mb-1">Você ainda não tem favoritos</h2>
         <p class="small text-secondary mb-3">Use a estrela nos resultados da consulta para acompanhar um processo por aqui.</p>
-        {% include '_partials/botao.html.twig' with {
+        {% include 'componentes/botao.html.twig' with {
             rotulo: 'Ir para a consulta',
             icone: 'search',
             variante: 'primary',

@@ -1,13 +1,28 @@
 <article class="card pj-resultado-card">
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-start gap-2">
-            <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+            <a href="#"
+                class="pj-numero"
+                data-bs-toggle="offcanvas"
+                data-processo-id="{{ id }}"
+                data-bs-target="#detalhesProcesso"
+                aria-controls="detalhesProcesso"
+                data-action="keydown.space->detalhes#abrirPorEspaco">
                 {{ numero }}
             </a>
-            {% include '_partials/botao.html.twig' with {
+            {% include 'componentes/botao.html.twig' with {
                 icone: favorito ? 'star-fill' : 'star',
                 variante: 'link',
-                classe: 'pj-resultado-estrela ' ~ (favorito ? 'pj-favorito' : 'text-secondary')
+                classe: 'btn-sm ' ~ (favorito ? 'pj-favorito' : 'text-secondary'),
+                atributos: {
+                    'data-controller': 'favorito',
+                    'data-action': 'click->favorito#alternar',
+                    'data-favorito-id-value': id,
+                    'data-favorito-url-value': path('favoritos_alternar', { id: id }),
+                    'data-favorito-token-value': csrf_token('favorito_' ~ id),
+                    'data-favorito-ativo-value': favorito ? 'true' : 'false',
+                    'aria-label': favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
+                }
             } %}
         </div>
         <ul class="list-unstyled d-flex flex-column gap-2 small mt-3 mb-0">
@@ -21,7 +36,7 @@
             </li>
             <li class="d-flex gap-2">
                 <span class="pj-resultado-icone" aria-hidden="true"></span>
-                {% include '_partials/badge_situacao.html.twig' with { situacao: situacao } %}
+                {% include 'componentes/badge_situacao.html.twig' with { situacao: situacao } %}
             </li>
             <li class="d-flex gap-2">
                 <i class="bi bi-calendar3 pj-resultado-icone" aria-hidden="true"></i>
@@ -31,13 +46,15 @@
                 </span>
             </li>
         </ul>
-        {% include '_partials/botao.html.twig' with {
+        {% include 'componentes/botao.html.twig' with {
             rotulo: 'Ver detalhes',
             icone: 'eye',
             variante: 'outline',
             painel: 'detalhesProcesso',
-            classe: 'pj-resultado-detalhes w-100 rounded-pill mt-3'
-
+            classe: 'pj-resultado-detalhes w-100 rounded-pill mt-3',
+            atributos: {
+                'data-processo-id': id,	
+            }
         } %}
     </div>
 </article>

@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Processo;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use App\Entity\ProcessoParte;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,28 +17,30 @@ class ProcessoRepository extends ServiceEntityRepository
         parent::__construct($registry, Processo::class);
     }
 
-//    /**
-//     * @return Processo[] Returns an array of Processo objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('p.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function buscarParaConsulta(?string $numero, ?string $parte, ?string $situacao): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->innerJoin('p.cod_classe', 'c')->addSelect('c')
+            ->innerJoin('p.cod_situacao', 's')->addSelect('s')
+            ->orderBy('p.data_ultima_mov', 'DESC');
 
-//    public function findOneBySomeField($value): ?Processo
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+            if ($numero) {
+                $qb->andWhere('p.numero_processo LIKE :numero')
+                    ->setParameter('numero', '%'.$numero.'%');
+            }
+
+            if ($situacao && $situacao !== 'Todas') {
+                $qb->andWhere('s.descricao = :situacao')
+                    ->setParameter('situacao', $situacao);
+            }
+
+            if ($parte) {
+                $qb->innerJoin(ProcessoParte::class, 'pp', 'WITH', 'pp.processo_id = p')
+                    ->innerJoin('pp.parte_id', 'parte')
+                    ->andWhere('LOWER(parte.nome) LIKE :parte')
+                    ->setParameter('parte', '%'.mb_strtolower($parte).'%');
+            }
+
+        return $qb->getQuery()->getResult();
+    }
 }

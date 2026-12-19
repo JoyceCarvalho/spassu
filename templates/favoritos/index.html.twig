@@ -10,79 +10,39 @@
         <!-- Sessão de dados e resultados do retorno de banco(a decidir) favoritos -->
         <section class="mt-3">
             {% if estado == 'vazio' %}
-                {% include '_partials/estado.html.twig' with { tipo: 'favoritos' } %}
+                {% include 'componentes/estado.html.twig' with { tipo: 'favoritos' } %}
             {% else %}
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <span class="fw-semibold">Favoritos</span>
-                        <span class="small text-secondary ms-2">4 processos</span>
+                        <span class="small text-secondary ms-2" data-favoritos-contador>{{ processos|length }} processos</span>
                     </div>
                 </div>
-                <ul class="list-unstyled d-md-none d-flex flex-column gap-3 mt-3 mb-0">
-                    <li>
-                        {% include '_partials/processo_card.html.twig' with {
-                            numero: '0001234-56.2024.8.19.0001',
-                            parte_a: 'João da Silva',
-                            parte_b: 'Município de Vila Nova',
-                            classe: 'Ação Civil Pública',
-                            selo: 'pj-badge-andamento',
-                            situacao: 'andamento',
-                            movimento: 'Despacho',
-                            quando: '17/11/2026 14:32',
-                            favorito: true
-                        } %} 
-                    </li>   
-                    <li>
-                        {% include '_partials/processo_card.html.twig' with {
-                            numero: '0031678-05.2023.8.19.0001',
-                            parte_a: 'Condomínio Solar',
-                            parte_b: 'Pedro Almeida',
-                            classe: 'Cobrança',
-                            selo: 'pj-badge-andamento',
-                            situacao: 'andamento',
-                            movimento: 'Audiência designada',
-                            quando: '08/11/2026 11:12',
-                            favorito: false
-                        } %}
-                    </li>
+                <ul class="list-unstyled d-lg-none d-flex flex-column gap-3 mt-3 mb-0" data-consulta-target="cards">
+                    {% for processo in processos %}
+                        <li>
+                            {% include 'componentes/processo_card.html.twig' with processo %}
+                        </li>
+                    {% endfor %}
                 </ul>
 
-                <div class="d-none d-md-block card shadow-sm rounded-4 border-0 mt-3">
+                <div class="d-none d-lg-block card shadow-sm rounded-4 border-0 mt-3">
                     <div class="table-responsive">
                         <table class="table table-hover pj-table align-middle mb-0">
                             <thead>
                                 <tr class="small text-secondary">
                                     <th class="fw-normal">Processo</th>
                                     <th class="fw-normal">Partes</th>
-                                    <th class="fw-normal d-none d-lg-table-cell">Classe</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Classe</th>
                                     <th class="fw-normal">Situação</th>
-                                    <th class="fw-normal d-none d-lg-table-cell">Última movimentação</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Última movimentação</th>
                                     <th class="fw-normal">Ações</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {% include '_partials/processo_linha.html.twig' with {
-                                    numero: '0001234-56.2024.8.19.0001',
-                                    parte_a: 'João da Silva',
-                                    parte_b: 'Município de Vila Nova',
-                                    classe: 'Ação Civil Pública',
-                                    selo: 'pj-badge-andamento',
-                                    situacao: 'andamento',
-                                    movimento: 'Despacho',
-                                    quando: '17/11/2026 14:32',
-                                    favorito: true
-                                } %}
-                                {% include '_partials/processo_linha.html.twig' with {
-                                    numero: '0031678-05.2023.8.19.0001',
-                                    parte_a: 'Condomínio Solar',
-                                    parte_b: 'Pedro Almeida',
-                                    classe: 'Cobrança',
-                                    selo: 'pj-badge-andamento',
-                                    situacao: 'aguardando',
-                                    movimento: 'Audiência designada',
-                                    quando: '08/11/2026 11:12',
-                                    favorito: false
-                                } %}
+                                {% for processo in processos %}
+                                    {% include 'componentes/processo_linha.html.twig' with processo %}
+                                {% endfor %}
                             </tbody>
                         </table>
                     </div>
@@ -91,53 +51,5 @@
         </section>
     </div>
 
-    <!-- Modal de detalhes do processo -->
-    <section class="offcanvas offcanvas-end pj-offcanvas" tabindex="-1" id="detalhesProcesso" aria-labelledby="detalhesProcessoLabel">
-        <div class="offcanvas-header">
-            <button type="button" class="btn btn-link d-md-none p-0 me-2 text-body" data-bs-dismiss="offcanvas" aria-label="Voltar">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            </button>
-            <h5 class="offcanvas-title" id="detalhesProcessoLabel" tabindex="-1">Detalhes do processo</h5>
-            <button type="button" class="btn-close d-none d-md-inline-block" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
-        </div>
-        <div class="offcanvas-body pt-0">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <span class="pj-numero">0001234-56.2024.8.19.0001</span>
-                <i class="bi bi-star-fill pj-favorito"></i>
-            </div>
-            <dl class="row g-3 small mb-4">
-                <dt class="col-4 text-secondary fw-normal"><i class="bi bi-file-earmark-text"></i> Classe</dt>
-                <dd class="col-8 mb-0">Ação Civil Pública</dd>
-                <dt class="col-4 text-secondary fw-normal"><i class="bi bi-people"></i> Partes</dt>
-                <dd class="col-8 mb-0">João da Silva <span class="text-secondary">x</span> Município de Vila Nova</dd>
-                <dt class="col-4 text-secondary fw-normal"><i class="bi bi-clock"></i> Situação</dt>
-                <dd class="col-8 mb-0"><span class="badge-situacao rounded-pill badge-situacao--andamento">Em andamento</span></dd>
-                <dt class="col-4 text-secondary fw-normal"><i class="bi bi-calendar3"></i> Distribuição</dt>
-                <dd class="col-8 mb-0">10/01/2024</dd>
-            </dl>
-            <h3 class="h6 border-top pt-3">Movimentações</h3>
-            <ol class="list-unstyled pj-timeline mb-0">
-                <li class="pj-timeline-item is-latest">
-                    <div class="fw-semibold">Despacho</div>
-                    <div class="small text-secondary">17/11/2026 14:32</div>
-                    <div class="small text-secondary">Proferido despacho.</div>
-                </li>
-                <li class="pj-timeline-item">
-                    <div class="fw-semibold">Conclusão ao juiz</div>
-                    <div class="small text-secondary">14/11/2026 09:15</div>
-                    <div class="small text-secondary">Conclusos para decisão.</div>
-                </li>
-                <li class="pj-timeline-item">
-                    <div class="fw-semibold">Juntada de petição</div>
-                    <div class="small text-secondary">10/11/2026 16:48</div>
-                    <div class="small text-secondary">Petição da parte autora.</div>
-                </li>
-                <li class="pj-timeline-item">
-                    <div class="fw-semibold">Distribuição</div>
-                    <div class="small text-secondary">10/01/2024 09:00</div>
-                    <div class="small text-secondary">Processo distribuído.</div>
-                </li>
-            </ol>
-        </div>
-    </section>
+    {% include 'componentes/detalhes_offcanvas.html.twig' %}
 {% endblock %}

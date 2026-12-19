@@ -1,0 +1,42 @@
+<section class="offcanvas offcanvas-end pj-offcanvas"
+    tabindex="-1"
+    id="detalhesProcesso"
+    aria-labelledby="detalhesProcessoLabel"
+    data-controller="detalhes">
+    <div class="offcanvas-header">
+        <button type="button" class="btn btn-link d-md-none p-0 me-2 text-body" data-bs-dismiss="offcanvas" aria-label="Voltar">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        </button>
+        <h5 class="offcanvas-title" id="detalhesProcessoLabel" tabindex="-1">Detalhes do processo</h5>
+        <button type="button" class="btn-close d-none d-md-inline-block" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body pt-0">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="pj-numero" data-detalhes-target="numero"></span>
+            <button type="button"
+                class="btn pj-botao btn-link"
+                data-detalhes-target="estrela"
+                data-controller="favorito"
+                data-action="click->favorito#alternar"
+                data-favorito-id-value=""
+                data-favorito-url-value=""
+                data-favorito-token-value=""
+                data-favorito-ativo-value="false"
+                aria-label="Adicionar aos favoritos">
+                <i class="bi bi-star" aria-hidden="true"></i>
+            </button>
+        </div>
+        <dl class="row g-3 small mb-4">
+            <dt class="col-4 text-secondary fw-normal"><i class="bi bi-file-earmark-text"></i> Classe</dt>
+            <dd class="col-8 mb-0" data-detalhes-target="classe"></dd>
+            <dt class="col-4 text-secondary fw-normal"><i class="bi bi-people"></i> Partes</dt>
+            <dd class="col-8 mb-0" data-detalhes-target="partes"></dd>
+            <dt class="col-4 text-secondary fw-normal"><i class="bi bi-clock"></i> Situação</dt>
+            <dd class="col-8 mb-0" data-detalhes-target="situacao"></dd>
+            <dt class="col-4 text-secondary fw-normal"><i class="bi bi-calendar3"></i> Distribuição</dt>
+            <dd class="col-8 mb-0" data-detalhes-target="distribuicao"></dd>
+        </dl>
+        <h3 class="h6 border-top pt-3">Movimentações</h3>
+        <ol class="list-unstyled pj-timeline mb-0" data-detalhes-target="timeline"></ol>
+    </div>
+</section>

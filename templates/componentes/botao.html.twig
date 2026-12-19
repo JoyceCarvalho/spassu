@@ -12,7 +12,10 @@
 {% else %}
     <button type="{{ tipo|default('button') }}" class="{{ classe }}"
         {% if painel is defined %}data-bs-toggle="offcanvas" data-bs-target="#{{ painel }}" aria-controls="{{ painel }}"{% endif %}
-        {% if desabilitado|default(false) %}disabled{% endif %}>
+        {% if desabilitado|default(false) %}disabled{% endif %}
+        {% for nome, valor in atributos|default({}) %}
+            {{ nome }}="{{ valor }}"
+        {% endfor %}>
 {% endif %}
     {% if icone is defined %}
         <i class="bi bi-{{ icone }}" aria-hidden="true"></i>

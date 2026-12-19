@@ -7,6 +7,7 @@ use App\Entity\Processo;
 use App\Repository\ProcessoRepository;
 use App\Repository\ProcessoParteRepository;
 use App\Repository\MovimentacaoRepository;
+use App\Repository\FavoritoRepository;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +22,7 @@ final class ProcessosController extends AbstractController
         ProcessoRepository $processos,
         ProcessoParteRepository $processoPartes,
         MovimentacaoRepository $movimentacoes,
+        FavoritoRepository $favoritos,
     ): Response {
         $numero = trim((string) $request->query->get('numero', ''));
         $parte = trim((string) $request->query->get('parte', ''));
@@ -52,6 +54,8 @@ final class ProcessosController extends AbstractController
             'Baixado' => 'baixado',
         ];
 
+        $idsFavoritos = $favoritos->idsProcessosFavoritos();
+
         $itens = [];
         foreach ($lista as $processo) {
             $id = $processo->getId();
@@ -68,15 +72,12 @@ final class ProcessosController extends AbstractController
                 'movimento' => $ultima['tipo'] ?? '',
                 'quando' => $ultima['quando'] ?? '',
                 'distribuicao' => $processo->getDataDistribuicao()->format('d/m/Y'),
-                'favorito' => false,
+                'favorito' => in_array($id, $idsFavoritos, true),
                 'movimentacoes' => $movsPorProcesso[$id] ?? [],
             ];
         }
 
-        $estado = '/';
-        if ($request->query->has('estado')) {
-            $estado = $request->query->get('estado');
-        }
+        $estado = $itens === [] ? 'vazio' : 'resultados';
 
         return $this->render('processos/index.html.twig', [
             'estado' => $estado,

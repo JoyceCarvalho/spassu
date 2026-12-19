@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Processo;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use App\Entity\ProcessoParte;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**

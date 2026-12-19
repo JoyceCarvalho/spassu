@@ -1,0 +1,25 @@
+<div class="col-12 col-lg-3">
+    <label class="form-label small text-secondary" for="{{ id }}">{{ label }}</label>
+
+    {% if tipo|default('text') == 'select' %}
+        <select id="{{ id }}" name="{{ name }}" class="form-select">
+            {% for opcao in opcoes|default([]) %}
+                <option value="{{ opcao }}" {{ valor == opcao ? 'selected' : '' }}>{{ opcao }}</option>
+            {% endfor %}
+        </select>
+    {% else %}
+        <div class="pj-campo">
+            {% if icone is defined and icone %}
+                <i class="bi bi-{{ icone }} pj-campo-icone" aria-hidden="true"></i>
+            {% endif %}
+            <input
+                id="{{ id }}"
+                name="{{ name }}"
+                type="text"
+                class="form-control"
+                value="{{ valor }}"
+                placeholder="{{ placeholder|default('') }}"
+            >
+        </div>
+    {% endif %}
+</div>

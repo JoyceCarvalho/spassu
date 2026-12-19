@@ -1,0 +1,40 @@
+<tr>
+    <td class="text-nowrap">
+        <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-processo-id="{{ id }}" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+            {{ numero }}
+        </a>
+    </td>
+    <td>{{ parte_a }} <span class="text-secondary">x</span> {{ parte_b }}</td>
+    <td class="d-none d-lg-table-cell">{{ classe }}</td>
+    <td>{% include 'componentes/badge_situacao.html.twig' with { situacao: situacao } %}</td>
+    <td class="d-none d-lg-table-cell">
+        <div>{{ movimento }}</div>
+        <div class="small text-secondary">{{ quando }}</div>
+    </td>
+    <td class="text-nowrap">
+        {% include 'componentes/botao.html.twig' with {
+            rotulo: 'Detalhes',
+            icone: 'eye',
+            variante: 'outline',
+            painel: 'detalhesProcesso',
+            classe: 'btn btn-sm btn-outline-primary',
+            atributos: {
+                'data-processo-id': id,	
+            }
+        } %}
+        {% include 'componentes/botao.html.twig' with {
+            icone: favorito ? 'star-fill' : 'star',
+            variante: 'link',
+            classe: 'btn-sm ' ~ (favorito ? 'pj-favorito' : 'text-secondary'),
+            atributos: {
+                'data-controller': 'favorito',
+                'data-action': 'click->favorito#alternar',
+                'data-favorito-id-value': id,
+                'data-favorito-url-value': path('favoritos_alternar', { id: id }),
+                'data-favorito-token-value': csrf_token('favorito_' ~ id),
+                'data-favorito-ativo-value': favorito ? 'true' : 'false',
+                'aria-label': favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
+            }
+        } %}
+    </td>
+</tr>

@@ -2,7 +2,7 @@
     <label class="form-label small text-secondary" for="{{ id }}">{{ label }}</label>
 
     {% if tipo|default('text') == 'select' %}
-        <select id="{{ id }}" name="{{ name }}" class="form-select">
+        <select id="{{ id }}" name="{{ name }}" class="form-select" data-consulta-target="{{ name }}">
             {% for opcao in opcoes|default([]) %}
                 <option value="{{ opcao }}" {{ valor == opcao ? 'selected' : '' }}>{{ opcao }}</option>
             {% endfor %}
@@ -19,6 +19,7 @@
                 class="form-control"
                 value="{{ valor }}"
                 placeholder="{{ placeholder|default('') }}"
+                data-consulta-target="{{ name }}"
             >
         </div>
     {% endif %}

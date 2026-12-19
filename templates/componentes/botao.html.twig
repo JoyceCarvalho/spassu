@@ -8,7 +8,10 @@
 {% set classe = 'btn pj-botao ' ~ variantes[variante|default('primary')] ~ ' ' ~ classe|default('') %}
 
 {% if href is defined %}
-    <a href="{{ href }}" class="{{ classe }}">
+    <a href="{{ href }}" class="{{ classe }}" 
+        {% for nome, valor in atributos|default({}) %}
+            {{ nome }}="{{ valor }}"
+        {% endfor %}>
 {% else %}
     <button type="{{ tipo|default('button') }}" class="{{ classe }}"
         {% if painel is defined %}data-bs-toggle="offcanvas" data-bs-target="#{{ painel }}" aria-controls="{{ painel }}"{% endif %}

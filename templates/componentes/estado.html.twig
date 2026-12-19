@@ -12,7 +12,10 @@
         {% include 'componentes/botao.html.twig' with {
             rotulo: 'Limpar filtros',
             variante: 'outline-secondary',
-            href: path('processos')
+            href: path('processos'),
+            atributos: {
+                'data-consulta-action': 'click->consulta#limpar'
+            }
         } %}
     </div>
 {% elseif tipo == 'erro' %}
@@ -20,7 +23,10 @@
         <span class="pj-estado-icone pj-estado-icone-erro"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
         <h2 class="h6 mt-3 mb-1">Não foi possível consultar os processos</h2>
         <p class="small mb-3">Verifique sua conexão e tente novamente.</p>
-        <button type="button" class="btn pj-botao btn-outline-secondary" id="tentar-novamente">
+        <button type="button"
+                class="btn pj-botao btn-outline-secondary"
+                id="tentar-novamente"
+                data-action="click->consulta#tentarNovamente">
             <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
             Tentar novamente
         </button>

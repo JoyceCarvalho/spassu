@@ -18,7 +18,7 @@
                         <span class="small text-secondary ms-2" data-favoritos-contador>{{ processos|length }} processos</span>
                     </div>
                 </div>
-                <ul class="list-unstyled d-md-none d-flex flex-column gap-3 mt-3 mb-0">
+                <ul class="list-unstyled d-lg-none d-flex flex-column gap-3 mt-3 mb-0" data-consulta-target="cards">
                     {% for processo in processos %}
                         <li>
                             {% include 'componentes/processo_card.html.twig' with processo %}
@@ -26,16 +26,16 @@
                     {% endfor %}
                 </ul>
 
-                <div class="d-none d-md-block card shadow-sm rounded-4 border-0 mt-3">
+                <div class="d-none d-lg-block card shadow-sm rounded-4 border-0 mt-3">
                     <div class="table-responsive">
                         <table class="table table-hover pj-table align-middle mb-0">
                             <thead>
                                 <tr class="small text-secondary">
                                     <th class="fw-normal">Processo</th>
                                     <th class="fw-normal">Partes</th>
-                                    <th class="fw-normal d-none d-lg-table-cell">Classe</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Classe</th>
                                     <th class="fw-normal">Situação</th>
-                                    <th class="fw-normal d-none d-lg-table-cell">Última movimentação</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Última movimentação</th>
                                     <th class="fw-normal">Ações</th>
                                 </tr>
                             </thead>

@@ -1,13 +1,19 @@
 <tr>
     <td class="text-nowrap">
-        <a href="#" class="pj-numero" data-bs-toggle="offcanvas" data-processo-id="{{ id }}" data-bs-target="#detalhesProcesso" aria-controls="detalhesProcesso">
+        <a href="#"
+            class="pj-numero"
+            data-bs-toggle="offcanvas"
+            data-processo-id="{{ id }}"
+            data-bs-target="#detalhesProcesso"
+            aria-controls="detalhesProcesso"
+            data-action="keydown.space->detalhes#abrirPorEspaco">
             {{ numero }}
         </a>
     </td>
     <td>{{ parte_a }} <span class="text-secondary">x</span> {{ parte_b }}</td>
-    <td class="d-none d-lg-table-cell">{{ classe }}</td>
+    <td class="d-none d-md-table-cell">{{ classe }}</td>
     <td>{% include 'componentes/badge_situacao.html.twig' with { situacao: situacao } %}</td>
-    <td class="d-none d-lg-table-cell">
+    <td class="d-none d-md-table-cell">
         <div>{{ movimento }}</div>
         <div class="small text-secondary">{{ quando }}</div>
     </td>

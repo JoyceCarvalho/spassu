@@ -34,6 +34,7 @@ export default class extends Controller {
 
     atualizarEstrelas(id, ativo) {
         document.querySelectorAll(`[data-favorito-id-value="${id}"]`).forEach(botao => {
+            botao.dataset.favoritoAtivoValue = ativo ? 'true' : 'false';
             botao.classList.toggle('pj-favorito', ativo);
             botao.classList.toggle('text-secondary', !ativo);
             botao.setAttribute('aria-label', ativo ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
@@ -47,16 +48,18 @@ export default class extends Controller {
     }
 
     atualizarJson(id, ativo) {
-        const bloco = document.getElementById('processos-json');
-        if (!bloco) {
-            return;
-        }
-        const lista = JSON.parse(bloco.textContent);
-        const processo = lista.find((item) => item.id === id);
-        if (processo) {
-            processo.favorito = ativo;
-            bloco.textContent = JSON.stringify(lista);
-        }
+        ['processos-json', 'processos-todos'].forEach((idBloco) => {
+            const bloco = document.getElementById(idBloco);
+            if (!bloco) {
+                return;
+            }
+            const lista = JSON.parse(bloco.textContent);
+            const processo = lista.find((item) => item.id === id);
+            if (processo) {
+                processo.favorito = ativo;
+                bloco.textContent = JSON.stringify(lista);
+            }
+        });
     }
 
     removerDaLista(id) {

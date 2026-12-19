@@ -29,6 +29,8 @@ final class ProcessosController extends AbstractController
         $situacao = (string) $request->query->get('situacao', 'Todas');
 
         $lista = $processos->buscarParaConsulta($numero ?: null, $parte ?: null, $situacao);
+        $listaTodos = $processos->buscarParaConsulta(null, null, 'Todas');
+        
         $ids = array_map(fn (Processo $p) => $p->getId(), $lista);
 
         $partesPorProcesso = [];
@@ -56,12 +58,43 @@ final class ProcessosController extends AbstractController
 
         $idsFavoritos = $favoritos->idsProcessosFavoritos();
 
+        $itens = $this->montarItens($lista, $partesPorProcesso, $movsPorProcesso, $mapaSituacao, $idsFavoritos);
+        $itensTodos = $this->montarItens($listaTodos, $partesPorProcesso, $movsPorProcesso, $mapaSituacao, $idsFavoritos);
+
+        $estado = $itens === [] ? 'vazio' : 'resultados';
+
+        $atalho = (string) $request->query->get('estado', '');
+        if (in_array($atalho, ['carregando', 'vazio', 'erro'], true)) {
+            $estado = $atalho;
+        }
+
+        return $this->render('processos/index.html.twig', [
+            'estado' => $estado,
+            'processos' => $itens,
+            'processosTodos' => $itensTodos,
+            'filtros' => compact('numero', 'parte', 'situacao'),
+            'totais' => [
+                'encontrados' => count($itens),
+                'andamento' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'andamento')),
+                'aguardando' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'aguardando')),
+                'baixado' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'baixado')),
+            ],
+        ]);
+    }
+
+    private function montarItens(
+        array $lista, 
+        array $partesPorProcesso, 
+        array $movsPorProcesso, 
+        array $mapaSituacao, 
+        array $idsFavoritos
+    ): array {
+
         $itens = [];
         foreach ($lista as $processo) {
             $id = $processo->getId();
             $ultima = $movsPorProcesso[$id][0] ?? null;
             $chave = $mapaSituacao[$processo->getCodSituacao()->getDescricao()] ?? 'andamento';
-
             $itens[] = [
                 'id' => $id,
                 'numero' => $processo->getNumeroProcesso(),
@@ -77,18 +110,6 @@ final class ProcessosController extends AbstractController
             ];
         }
 
-        $estado = $itens === [] ? 'vazio' : 'resultados';
-
-        return $this->render('processos/index.html.twig', [
-            'estado' => $estado,
-            'processos' => $itens,
-            'filtros' => compact('numero', 'parte', 'situacao'),
-            'totais' => [
-                'encontrados' => count($itens),
-                'andamento' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'andamento')),
-                'aguardando' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'aguardando')),
-                'baixado' => count(array_filter($itens, fn ($i) => $i['situacao'] === 'baixado')),
-            ],
-        ]);
+        return $itens;
     }
 }

@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    <div class="container py-4">
+    <div class="container py-4" data-controller="consulta">
         <h1 class="mb-1">Consulta de processos</h1>
         <p class="text-secondary">Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
         
@@ -17,7 +17,10 @@
                 </button>
                 <div class="collapse d-lg-block" id="filtros">
                     <div class="card-body">
-                        <form method="get" action="{{ path('processos') }}">
+                        <form method="get" 
+                            action="{{ path('processos') }}"
+                            data-consulta-target="form"
+                            data-action="submit->consulta#buscar">
                             <div class="row g-3 align-items-end">
                                 {% include 'componentes/campo_filtro.html.twig' with {
                                     id: 'numero',
@@ -55,7 +58,10 @@
                                     {% include 'componentes/botao.html.twig' with {
                                         rotulo: 'Limpar filtros',
                                         variante: 'link',
-                                        href: path('processos')
+                                        href: path('processos'),
+                                        atributos: {
+                                            'data-action': 'click->consulta#limpar'
+                                        }
                                     } %}
                                 </div>
                             </div>
@@ -96,65 +102,82 @@
         </section>
 
         <!-- Sessão de mensagens -->
-        <section class="mt-3" aria-busy="{{ estado == 'carregando' ? 'true' : 'false' }}">
-            {% if estado == 'carregando' %}
+        <section class="mt-3"
+                 data-consulta-target="mensagens"
+                 aria-busy="{{ estado == 'carregando' ? 'true' : 'false' }}">
+            <div data-consulta-target="carregando" {% if estado != 'carregando' %}hidden{% endif %}>
                 {% include 'componentes/estado.html.twig' with { tipo: 'carregando' } %}
-            {% elseif estado == 'vazio' %}
+            </div>
+
+            <div data-consulta-target="vazio" {% if estado != 'vazio' %}hidden{% endif %}>
                 {% include 'componentes/estado.html.twig' with { tipo: 'vazio' } %}
-            {% elseif estado == 'erro' %}
+            </div>
+
+            <div data-consulta-target="erro" {% if estado != 'erro' %}hidden{% endif %}>
                 {% include 'componentes/estado.html.twig' with { tipo: 'erro' } %}
-            {% else %}
-                <!-- Sessão de dados e resultados do retorno de banco -->
-                <section class="mt-3">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <span class="fw-semibold">Resultados</span>
-                            <span class="small text-secondary ms-2">{{ totais.encontrados }} processos</span>
-                        </div>
-                        <button type="button" class="btn btn-light border d-lg-none" aria-label="Ordenar">
-                            <i class="bi bi-arrow-down-up"></i>
-                        </button>
-                        <div class="d-none d-lg-flex align-items-center gap-2">
-                            <label class="small text-secondary mb-0" for="ordem">Ordenar por</label>
-                            <select id="ordem" class="form-select pj-ordem">
-                                <option>Última movimentação</option>
-                            </select>
-                        </div>
-                    </div>
+            </div>
 
-                    <ul class="list-unstyled d-md-none d-flex flex-column gap-3 mt-3 mb-0">
-                        {% for processo in processos %}
-                            <li>
-                                {% include 'componentes/processo_card.html.twig' with processo %} 
-                            </li>
-                        {% endfor %}
-                    </ul>
-
-                    <div class="d-none d-md-block card shadow-sm rounded-4 border-0 mt-3">
-                        <div class="table-responsive">
-                            <table class="table table-hover pj-table align-middle mb-0">
-                                <thead>
-                                    <tr class="small text-secondary">
-                                        <th class="fw-normal">Processo</th>
-                                        <th class="fw-normal">Partes</th>
-                                        <th class="fw-normal d-none d-lg-table-cell">Classe</th>
-                                        <th class="fw-normal">Situação</th>
-                                        <th class="fw-normal d-none d-lg-table-cell">Última movimentação</th>
-                                        <th class="fw-normal">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for processo in processos %}
-                                        {% include 'componentes/processo_linha.html.twig' with processo %}
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
+            <!-- Sessão de dados e resultados do retorno de banco -->
+            <section class="mt-3" data-consulta-target="resultados" {% if estado != 'resultados' %}hidden{% endif %}>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-semibold">Resultados</span>
+                        <span class="small text-secondary ms-2" data-consulta-target="contador">{{ totais.encontrados }} processos</span>
                     </div>
-                </section>
-            {% endif %}
+                    <button type="button" class="btn btn-light border d-lg-none" aria-label="Ordenar">
+                        <i class="bi bi-arrow-down-up"></i>
+                    </button>
+                    <div class="d-none d-lg-flex align-items-center gap-2">
+                        <label class="small text-secondary mb-0" for="ordem">Ordenar por</label>
+                        <select id="ordem" class="form-select pj-ordem">
+                            <option>Última movimentação</option>
+                        </select>
+                    </div>
+                </div>
+
+                <ul class="list-unstyled d-lg-none d-flex flex-column gap-3 mt-3 mb-0" data-consulta-target="cards">
+                    {% for processo in processos %}
+                        <li>
+                            {% include 'componentes/processo_card.html.twig' with processo %}
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="d-none d-lg-block card shadow-sm rounded-4 border-0 mt-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover pj-table align-middle mb-0">
+                            <thead>
+                                <tr class="small text-secondary">
+                                    <th class="fw-normal">Processo</th>
+                                    <th class="fw-normal">Partes</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Classe</th>
+                                    <th class="fw-normal">Situação</th>
+                                    <th class="fw-normal d-none d-md-table-cell">Última movimentação</th>
+                                    <th class="fw-normal">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody data-consulta-target="tabela">
+                                {% for processo in processos %}
+                                    {% include 'componentes/processo_linha.html.twig' with processo %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </section>
     </div>
 
     {% include 'componentes/detalhes_offcanvas.html.twig' %}
+
+    {% set processosTodosJson = [] %}
+    {% for processo in processosTodos %}
+        {% set processosTodosJson = processosTodosJson|merge([processo|merge({
+            csrf: csrf_token('favorito_' ~ processo.id),
+            favorito_url: path('favoritos_alternar', { id: processo.id })
+        })]) %}
+    {% endfor %}
+    <script type="application/json" id="processos-todos">
+        {{ processosTodosJson|json_encode|raw }}
+    </script>
 {% endblock %}

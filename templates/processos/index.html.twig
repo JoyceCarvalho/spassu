@@ -101,7 +101,7 @@
             </div>
         </section>
 
-        <!-- Sessão de mensagens -->
+        <!-- Sessão de mensagens e resultados -->
         <section class="mt-3"
                  data-consulta-target="mensagens"
                  aria-busy="{{ estado == 'carregando' ? 'true' : 'false' }}">
@@ -124,18 +124,27 @@
                         <span class="fw-semibold">Resultados</span>
                         <span class="small text-secondary ms-2" data-consulta-target="contador">{{ totais.encontrados }} processos</span>
                     </div>
-                    <button type="button" class="btn btn-light border d-lg-none" aria-label="Ordenar">
-                        <i class="bi bi-arrow-down-up"></i>
-                    </button>
-                    <div class="d-none d-lg-flex align-items-center gap-2">
-                        <label class="small text-secondary mb-0" for="ordem">Ordenar por</label>
-                        <select id="ordem" class="form-select pj-ordem">
-                            <option>Última movimentação</option>
-                        </select>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="small text-secondary mb-0 d-none d-lg-inline" for="ordem">Ordenar por</label>
+                        <div class="pj-ordem-caixa">
+                            <button type="button" class="btn btn-light border d-lg-none" tabindex="-1" aria-hidden="true">
+                                <i class="bi bi-arrow-down-up"></i>
+                            </button>
+                            <select id="ordem"
+                                    class="form-select pj-ordem"
+                                    data-consulta-target="ordem"
+                                    data-action="change->consulta#ordenar"
+                                    aria-label="Ordenar por">
+                                <option value="movimentacao" {{ filtros.ordem|default('movimentacao') == 'movimentacao' ? 'selected' }}>Última movimentação</option>
+                                <option value="numero" {{ filtros.ordem|default('') == 'numero' ? 'selected' }}>Número do processo</option>
+                                <option value="classe" {{ filtros.ordem|default('') == 'classe' ? 'selected' }}>Classe</option>
+                                <option value="situacao" {{ filtros.ordem|default('') == 'situacao' ? 'selected' }}>Situação</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
-                <ul class="list-unstyled d-lg-none d-flex flex-column gap-3 mt-3 mb-0" data-consulta-target="cards">
+                <ul class="list-unstyled d-md-none d-flex flex-column gap-3 mt-3 mb-0" data-consulta-target="cards">
                     {% for processo in processos %}
                         <li>
                             {% include 'componentes/processo_card.html.twig' with processo %}
@@ -143,16 +152,16 @@
                     {% endfor %}
                 </ul>
 
-                <div class="d-none d-lg-block card shadow-sm rounded-4 border-0 mt-3">
+                <div class="d-none d-md-block card shadow-sm rounded-4 border-0 mt-3">
                     <div class="table-responsive">
                         <table class="table table-hover pj-table align-middle mb-0">
                             <thead>
                                 <tr class="small text-secondary">
                                     <th class="fw-normal">Processo</th>
                                     <th class="fw-normal">Partes</th>
-                                    <th class="fw-normal d-none d-md-table-cell">Classe</th>
+                                    <th class="fw-normal d-none d-lg-table-cell">Classe</th>
                                     <th class="fw-normal">Situação</th>
-                                    <th class="fw-normal d-none d-md-table-cell">Última movimentação</th>
+                                    <th class="fw-normal d-none d-lg-table-cell">Última movimentação</th>
                                     <th class="fw-normal">Ações</th>
                                 </tr>
                             </thead>

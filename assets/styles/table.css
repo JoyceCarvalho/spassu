@@ -3,6 +3,7 @@
     --bs-table-bg: var(--pj-surface);
     --bs-table-hover-bg: var(--pj-subtle)
 }
+
 .pj-table thead th {
     background-color: var(--pj-subtle);
     color: var(--pj-muted);
@@ -11,10 +12,12 @@
     padding-top: 0.85rem;
     padding-bottom: 0.85rem;
 }
+
 .pj-table td {
     padding-top: 0.95rem;
     padding-bottom: 0.95rem;
 }
+
 .pj-table td.text-primary {
     color: var(--pj-primary);
     font-weight: 500;

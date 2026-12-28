@@ -16,7 +16,7 @@ export default class extends Controller {
     static targets = [
         'form', 'numero', 'parte', 'situacao',
         'mensagens', 'carregando', 'vazio', 'erro', 'resultados',
-        'cards', 'tabela', 'contador', 'indicador',
+        'cards', 'tabela', 'contador', 'indicador', 'ordem',
     ];
 
     connect() {
@@ -29,6 +29,11 @@ export default class extends Controller {
         const atalho = new URLSearchParams(window.location.search).get('estado');
         if (['carregando', 'vazio', 'erro'].includes(atalho)) {
             this.mostrarEstado(atalho);
+        }
+
+        const ordem = new URLSearchParams(window.location.search).get('ordem') || 'movimentacao';
+        if (this.hasOrdemTarget) {
+            this.ordemTarget.value = ordem;
         }
     }
 
@@ -53,6 +58,10 @@ export default class extends Controller {
         this.aplicar();
     }
 
+    ordenar() {
+        this.aplicar();
+    }
+
     async aplicar() {
         const numero = this.numeroTarget.value.trim();
         const parte = this.parteTarget.value.trim();
@@ -69,8 +78,11 @@ export default class extends Controller {
                 throw new Error('Lista de processos inválida');
             }
 
-            const filtrados = this.filtrar(this.todos, numero, parte, situacao);
-
+            const ordem = this.hasOrdemTarget ? this.ordemTarget.value : 'movimentacao';
+            const filtrados = this.ordenarLista(
+                this.filtrar(this.todos, numero, parte, situacao),
+                ordem,
+            );
             this.atualizarUrl(numero, parte, situacao);
             this.atualizarJson(filtrados);
             this.atualizarIndicadores(filtrados);
@@ -107,6 +119,22 @@ export default class extends Controller {
                 || item.parte_b.toLowerCase().includes(p);
             const okSituacao = !chave || item.situacao === chave;
             return okNumero && okParte && okSituacao;
+        });
+    }
+
+    ordenarLista(lista, ordem) {
+        const texto = (valor) => (valor ?? '').toLocaleLowerCase('pt-BR');
+        return [...lista].sort((a, b) => {
+            if (ordem === 'numero') {
+                return texto(a.numero).localeCompare(texto(b.numero), 'pt-BR');
+            }
+            if (ordem === 'classe') {
+                return texto(a.classe).localeCompare(texto(b.classe), 'pt-BR');
+            }
+            if (ordem === 'situacao') {
+                return texto(a.situacao).localeCompare(texto(b.situacao), 'pt-BR');
+            }
+            return texto(b.quando_iso).localeCompare(texto(a.quando_iso));
         });
     }
 
@@ -264,12 +292,12 @@ export default class extends Controller {
             document.createTextNode(` ${item.parte_b ?? ''}`),
         );
 
-        const tdClasse = this.criar('td', 'd-none d-md-table-cell', item.classe ?? '');
+        const tdClasse = this.criar('td', 'd-none d-lg-table-cell', item.classe ?? '');
 
         const tdSituacao = this.criar('td');
         tdSituacao.append(this.criarBadge(item.situacao));
 
-        const tdMov = this.criar('td', 'd-none d-md-table-cell');
+        const tdMov = this.criar('td', 'd-none d-lg-table-cell');
         tdMov.append(
             this.criar('div', '', item.movimento ?? ''),
             this.criar('div', 'small text-secondary', item.quando ?? ''),
@@ -284,7 +312,11 @@ export default class extends Controller {
         detalhes.setAttribute('aria-controls', 'detalhesProcesso');
         const iconeOlho = this.criar('i', 'bi bi-eye');
         iconeOlho.setAttribute('aria-hidden', 'true');
-        detalhes.append(iconeOlho, document.createTextNode(' Detalhes'));
+        const rotulo = document.createTextNode('span');
+        rotulo.className = 'd-none d-lg-inline';
+        rotulo.textContent = 'Detalhes';
+        detalhes.setAttribute('aria-label', rotulo.textContent);
+        detalhes.append(iconeOlho, rotulo);
         tdAcoes.append(detalhes, this.criarEstrela(item));
 
         tr.append(tdNumero, tdPartes, tdClasse, tdSituacao, tdMov, tdAcoes);

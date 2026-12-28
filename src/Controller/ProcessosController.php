@@ -46,6 +46,7 @@ final class ProcessosController extends AbstractController
             $movsPorProcesso[$id][] = [
                 'tipo' => $mov->getCodTipoMov()->getDescricao(),
                 'quando' => $mov->getDataMovimentacao()->format('d/m/Y H:i'),
+                'quando_iso' => $mov->getDataMovimentacao()->format('Y-m-d H:i:s'),
                 'descricao' => $mov->getDescricao(),
             ];
         }
@@ -104,6 +105,7 @@ final class ProcessosController extends AbstractController
                 'situacao' => $chave,
                 'movimento' => $ultima['tipo'] ?? '',
                 'quando' => $ultima['quando'] ?? '',
+                'quando_iso' => $ultima['quando_iso'] ?? '',
                 'distribuicao' => $processo->getDataDistribuicao()->format('d/m/Y'),
                 'favorito' => in_array($id, $idsFavoritos, true),
                 'movimentacoes' => $movsPorProcesso[$id] ?? [],

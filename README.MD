@@ -162,3 +162,33 @@ Modelo de dados (resumo):
 - README e revisão: ~2h;
 
 Obs: O tempo em alguns itens foi aproximado, pois não tenho certeza quanto tempo executei algumas das atividades, pois fiz a maioria delas em paralelo
+
+
+## Testes automatizados
+
+Os testes ficam em `tests/` e rodam com PHPUnit, no ambiente `test`, contra o banco `spassu_test`. Esse banco é separado do `spassu` usado em http://localhost:8080.
+
+Na primeira vez, com os containers no ar:
+
+```bash
+docker compose exec app php bin/console --env=test doctrine:database:create --if-not-exists
+docker compose exec app php bin/console --env=test doctrine:migrations:migrate --no-interaction
+docker compose exec app php bin/console --env=test doctrine:fixtures:load --no-interaction
+```
+
+Para rodar tudo de uma unica vez execute
+```bash
+docker compose exec app php bin/phpunit
+```
+
+Para rodar somente um arquivo:
+```bash
+docker compose exec app php bin/phpunit tests/Controller/ProcessosControllerTest.php
+```
+
+E para rodar um método especifico:
+```bash
+docker compose exec app php bin/phpunit --filter testFiltraPorParte
+``` 
+
+Os testes cobrem apenas a parte de consulta, favoritos e repositorios, não foram realizados testes autimatizados de comportamento do stimulus

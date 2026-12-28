@@ -24,7 +24,7 @@
         <i class="bi bi-{{ icone }}" aria-hidden="true"></i>
     {% endif %}
     {% if rotulo is defined %}
-        {{ rotulo }}
+        <span class="{{ rotulo_classe|default('') }}">{{ rotulo }}</span>
     {% endif %}
 {% if href is defined %}
     </a>

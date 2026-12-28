@@ -11,21 +11,23 @@
         </a>
     </td>
     <td>{{ parte_a }} <span class="text-secondary">x</span> {{ parte_b }}</td>
-    <td class="d-none d-md-table-cell">{{ classe }}</td>
+    <td class="d-none d-lg-table-cell">{{ classe }}</td>
     <td>{% include 'componentes/badge_situacao.html.twig' with { situacao: situacao } %}</td>
-    <td class="d-none d-md-table-cell">
+    <td class="d-none d-lg-table-cell">
         <div>{{ movimento }}</div>
         <div class="small text-secondary">{{ quando }}</div>
     </td>
     <td class="text-nowrap">
         {% include 'componentes/botao.html.twig' with {
             rotulo: 'Detalhes',
+            rotulo_classe: 'd-none d-lg-inline',
             icone: 'eye',
             variante: 'outline',
             painel: 'detalhesProcesso',
             classe: 'btn btn-sm btn-outline-primary',
             atributos: {
                 'data-processo-id': id,	
+                'aria-label': 'Detalhes',
             }
         } %}
         {% include 'componentes/botao.html.twig' with {

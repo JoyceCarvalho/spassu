@@ -222,6 +222,21 @@
     background-color: #fff;
 }
 
+.pj-ordem-caixa {
+    position: relative;
+}
+
+@media (max-width: 991.98px) {
+    .pj-ordem-caixa .pj-ordem {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+}
+
 .card {
     --bs-card-bg: var(--pj-surface);
     border: 0;
